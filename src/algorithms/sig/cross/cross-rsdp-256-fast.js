@@ -162,7 +162,7 @@ export class CrossRsdp256Fast {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
     }
   }
 
@@ -216,7 +216,7 @@ export class CrossRsdp256Fast {
       return signature;
     } finally {
       this.#wasmModule._free(messagePtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
       this.#wasmModule._free(signaturePtr);
       this.#wasmModule._free(signatureLenPtr);
     }

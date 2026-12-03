@@ -161,7 +161,7 @@ export class OVVPkc {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
     }
   }
 
@@ -219,7 +219,7 @@ export class OVVPkc {
       this.#wasmModule._free(sigPtr);
       this.#wasmModule._free(sigLenPtr);
       this.#wasmModule._free(msgPtr);
-      this.#wasmModule._free(skPtr);
+      this.#wasmModule._OQS_MEM_secure_free(skPtr, secretKey.length);
     }
   }
 

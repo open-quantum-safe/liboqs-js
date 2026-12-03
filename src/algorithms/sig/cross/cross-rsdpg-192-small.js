@@ -162,7 +162,7 @@ export class CrossRsdpg192Small {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
     }
   }
 
@@ -216,7 +216,7 @@ export class CrossRsdpg192Small {
       return signature;
     } finally {
       this.#wasmModule._free(messagePtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
       this.#wasmModule._free(signaturePtr);
       this.#wasmModule._free(signatureLenPtr);
     }
