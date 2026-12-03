@@ -142,7 +142,7 @@ export class MLDSA87 {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(pkPtr);
-      this.#wasmModule._free(skPtr);
+      this.#wasmModule._OQS_MEM_secure_free(skPtr, secretKey.length);
     }
   }
 
@@ -199,7 +199,7 @@ export class MLDSA87 {
       this.#wasmModule._free(sigPtr);
       this.#wasmModule._free(sigLenPtr);
       this.#wasmModule._free(msgPtr);
-      this.#wasmModule._free(skPtr);
+      this.#wasmModule._OQS_MEM_secure_free(skPtr, secretKey.length);
     }
   }
 

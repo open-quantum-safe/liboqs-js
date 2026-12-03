@@ -608,7 +608,8 @@ try {
 #### Additional Notes
 
 - Secret keys, shared secrets, and signatures are handled via WASM memory
-- Keys and secrets are not automatically zeroed (limitation of JavaScript/WASM)
+- The copies of secret keys and shared secrets that the wrapper places in WASM memory are zeroed before they are freed
+- The `Uint8Array`s returned to you are ordinary JavaScript memory: clear them with `fill(0)` when you are done (this cannot reach copies the JavaScript engine may have made)
 - Each algorithm instance must be destroyed individually
 - After calling `destroy()`, the instance cannot be reused
 

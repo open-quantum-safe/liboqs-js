@@ -137,7 +137,7 @@ For issues outside our scope, please refer to:
 To use this library securely:
 
 1. **Keep Updated**: Always use the latest version for security fixes (library version tracks bundled LibOQS version)
-2. **Dispose Properly**: Call `destroy()` to free WASM resources (though JavaScript can't zero WASM memory)
+2. **Dispose Properly**: Call `destroy()` to free WASM resources, and overwrite secret keys and shared secrets you hold in JavaScript (`secretKey.fill(0)`) once you no longer need them
 3. **Use NIST Algorithms**: Prefer hybrid ML-KEM and ML-DSA for production use
 4. **Validate Inputs**: Don't trust cryptographic material from untrusted sources without validation
 5. **Follow Hybrid Patterns**: Consider combining with classical cryptography during transition period
@@ -151,7 +151,8 @@ To use this library securely:
 
 ### JavaScript/WASM Specific
 
-- **No memory zeroing**: JavaScript cannot reliably zero WASM memory containing secret keys (V8 optimization limitation)
+- **Secrets in WASM memory**: The wrappers overwrite the WASM buffers that held secret keys and shared secrets before freeing them (`OQS_MEM_secure_free`). These buffers stay readable from JavaScript after the call returns, so the overwrite is not a dead store. Temporary values that an algorithm implementation keeps on the WASM stack or heap are cleared only to the extent LibOQS does so
+- **Secrets in JavaScript memory**: Keys and shared secrets returned to you are ordinary `Uint8Array`s. The library cannot zero them for you, and the JavaScript engine may have made copies (garbage collection, string conversions) that `fill(0)` does not reach
 - **Limited timing attack resistance**: JavaScript timing APIs are coarse-grained; WASM may still leak timing information
 - **No hardware RNG access**: Random numbers come from `crypto.randomBytes()` or `crypto.getRandomValues()`, not direct hardware
 - **Bundle tampering**: WASM modules embedded in `.min.js` files could be modified by malicious actors (verify npm package integrity)
