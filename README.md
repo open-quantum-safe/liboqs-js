@@ -5,6 +5,8 @@
 
 A JavaScript/TypeScript wrapper for [LibOQS](https://github.com/open-quantum-safe/liboqs), providing access to post-quantum cryptographic algorithms for key encapsulation mechanisms (KEM) and digital signatures.
 
+**IMPORTANT**: Currently this project has no active maintenance. Contributors are welcomed. Please see [GOVERNANCE.md](GOVERNANCE.md) for more information about this.
+
 ## Overview
 
 This library provides WebAssembly bindings to LibOQS, part of the [Open Quantum Safe](https://openquantumsafe.org/) project. It includes:
