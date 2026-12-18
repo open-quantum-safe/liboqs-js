@@ -169,7 +169,7 @@ export class FalconPadded512 {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, FALCON_PADDED_512_INFO.keySize.secretKey);
     }
   }
 
@@ -226,7 +226,7 @@ export class FalconPadded512 {
       return signature;
     } finally {
       this.#wasmModule._free(messagePtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, FALCON_PADDED_512_INFO.keySize.secretKey);
       this.#wasmModule._free(signaturePtr);
       this.#wasmModule._free(signatureLenPtr);
     }

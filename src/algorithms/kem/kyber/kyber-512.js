@@ -157,7 +157,7 @@ export class Kyber512 {
 
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, KYBER512_INFO.keySize.secretKey);
     }
   }
 
@@ -211,7 +211,7 @@ export class Kyber512 {
     } finally {
       this.#wasmModule._free(publicKeyPtr);
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, KYBER512_INFO.keySize.sharedSecret);
     }
   }
 
@@ -263,8 +263,8 @@ export class Kyber512 {
 
     } finally {
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(secretKeyPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, KYBER512_INFO.keySize.secretKey);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, KYBER512_INFO.keySize.sharedSecret);
     }
   }
 

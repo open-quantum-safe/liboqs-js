@@ -147,7 +147,7 @@ export class ClassicMcEliece6960119 {
 
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, CLASSIC_MCELIECE_6960119_INFO.keySize.secretKey);
     }
   }
 
@@ -201,7 +201,7 @@ export class ClassicMcEliece6960119 {
     } finally {
       this.#wasmModule._free(publicKeyPtr);
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, CLASSIC_MCELIECE_6960119_INFO.keySize.sharedSecret);
     }
   }
 
@@ -253,8 +253,8 @@ export class ClassicMcEliece6960119 {
 
     } finally {
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(secretKeyPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, CLASSIC_MCELIECE_6960119_INFO.keySize.secretKey);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, CLASSIC_MCELIECE_6960119_INFO.keySize.sharedSecret);
     }
   }
 

@@ -155,7 +155,7 @@ export class MLKEM512 {
 
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, ML_KEM_512_INFO.keySize.secretKey);
     }
   }
 
@@ -209,7 +209,7 @@ export class MLKEM512 {
     } finally {
       this.#wasmModule._free(publicKeyPtr);
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, ML_KEM_512_INFO.keySize.sharedSecret);
     }
   }
 
@@ -261,8 +261,8 @@ export class MLKEM512 {
 
     } finally {
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(secretKeyPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, ML_KEM_512_INFO.keySize.secretKey);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, ML_KEM_512_INFO.keySize.sharedSecret);
     }
   }
 

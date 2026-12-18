@@ -161,7 +161,7 @@ export class NTRUHps2048509 {
       return { publicKey, secretKey };
     } finally {
       this.#wasmModule._free(publicKeyPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
     }
   }
 
@@ -212,7 +212,7 @@ export class NTRUHps2048509 {
       return { ciphertext, sharedSecret };
     } finally {
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, sharedSecret.length);
       this.#wasmModule._free(publicKeyPtr);
     }
   }
@@ -262,9 +262,9 @@ export class NTRUHps2048509 {
 
       return sharedSecret;
     } finally {
-      this.#wasmModule._free(sharedSecretPtr);
+      this.#wasmModule._OQS_MEM_secure_free(sharedSecretPtr, sharedSecret.length);
       this.#wasmModule._free(ciphertextPtr);
-      this.#wasmModule._free(secretKeyPtr);
+      this.#wasmModule._OQS_MEM_secure_free(secretKeyPtr, secretKey.length);
     }
   }
 
